@@ -2,6 +2,7 @@
 
 import { MoveLeft, MoveUpLeft, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import BackgroundAudio from "./BackgroundAudio";
 
 const NAV_ITEMS = [
   { label: "نبذة عني", id: "about" },
@@ -105,7 +106,6 @@ export default function Navbar() {
           تواصل معي
           <MoveUpLeft className="h-4 w-4" />
         </a>
-
         {/* زر فتح/إغلاق قائمة الموبايل */}
         <button
           type="button"
