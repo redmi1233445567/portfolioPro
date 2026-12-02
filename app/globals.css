@@ -24,3 +24,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.active {
+  background-color: white;
+  color: black;
+  border-radius: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
