@@ -52,14 +52,7 @@ export default function Home() {
         <Skills />
       </div>
 
-      <div
-        data-sal="slide-up"
-        data-sal-duration="700"
-        data-sal-delay="120"
-        data-sal-easing="ease-out"
-      >
-        <Project />
-      </div>
+      <Project />
 
       <div
         data-sal="slide-up"
