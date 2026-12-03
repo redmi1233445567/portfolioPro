@@ -2,13 +2,18 @@ import { Cpu, Layout, Server, Sparkle } from "lucide-react";
 
 export default function Skills() {
   return (
-    <div id="skill" className="py-20 sm:py-28 border-t border-b border-neutral-900 bg-[#030303]">
+    <div
+      id="skill"
+      className="py-20 sm:py-28 border-t border-b border-neutral-900 bg-[#030303]"
+    >
       <div className="max-w-6xl flex flex-col justify-center items-center mx-auto px-4 sm:px-6">
         <p className="bg-[#00E599]/10 flex text-s border border-[#00E599]/30 text-[#00E599] rounded-md font-semibold items-center py-1 px-3 gap-2">
           <Cpu className="w-3" />
           الترسانة التقنية
         </p>
-        <p className="text-5xl font-bold my-5">المهارات والأدوات التي أتقنها</p>
+        <p className="text-5xl font-bold my-5 max-md:text-4xl">
+          المهارات والأدوات التي أتقنها
+        </p>
         <p className="text-[18px] text-[#a1a1aa] font-semibold">
           تقنيات حديثة ومختارة بعناية لبناء منتجات رقمية موثوقة وسريعة.
         </p>

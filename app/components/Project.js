@@ -1,5 +1,6 @@
 "use client";
 import { Cpu, Folder, X } from "lucide-react";
+import sal from "sal.js";
 import front1 from "../../public/front1.png";
 import front2 from "../../public/front2.png";
 import front3 from "../../public/front3.png";
@@ -170,6 +171,23 @@ export default function Project() {
     };
   }, [isAnyPopOpen]);
 
+  useEffect(() => {
+    const instance = sal({
+      threshold: 0.01,
+      once: true,
+    });
+
+    if (instance && typeof instance.refresh === "function") {
+      instance.refresh();
+    }
+
+    return () => {
+      if (instance && typeof instance.reset === "function") {
+        instance.reset();
+      }
+    };
+  }, [fData]);
+
   const openPop = (id) => {
     setFData((prevItems) =>
       prevItems.map((item) => (item.id === id ? { ...item, pop: true } : item))
@@ -193,13 +211,11 @@ export default function Project() {
       setActiveAll(false);
       setActiveFront(false);
       setActiveFull(true);
-      console.log(fData);
     } else {
       setFData(data.filter((item) => item.type == "MODERN FRONTEND UI"));
       setActiveAll(false);
       setActiveFront(true);
       setActiveFull(false);
-      console.log(fData);
     }
   };
 
@@ -212,9 +228,11 @@ export default function Project() {
               <Folder className="w-3" />
               معرض الأعمال
             </p>
-            <p className="text-5xl font-bold ">أبرز المشاريع التطبيقية</p>
+            <p className="text-5xl font-bold max-md:text-4xl">
+              أبرز المشاريع التطبيقية
+            </p>
           </div>
-          <div className="rounded-2xl bg-[#0a0a0a] border py-1 px-1 text-[#a1a1aa] border-neutral-800/80  items-center font-mono text-sm sm:text-base flex gap-7">
+          <div className="rounded-2xl bg-[#0a0a0a] border py-1 px-1 text-[#a1a1aa] border-neutral-800/80 items-center font-mono text-sm max-md:text-xs sm:text-base flex gap-7 max-md:gap-0">
             <p
               onClick={() => filterData("all")}
               className={`cursor-pointer hover:text-white transition-all py-3 px-6 ${
@@ -241,24 +259,28 @@ export default function Project() {
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-y-9">
+        <div className="flex flex-wrap justify-between gap-y-9 w-full">
           {fData.map((pro, ind) => {
             return (
               <div
-                key={ind}
-                className="rounded-2xl relative z-0 bg-[#0a0a0a] flex flex-col overflow-hidden  hover:bg-[#0a0a0a]/20 border border-neutral-800/80 hover:border-white/20 transition-all  font-mono text-sm sm:text-base w-[49%] max-lg:w-full"
+                key={pro.id}
+                data-sal="slide-up"
+                data-sal-duration="500"
+                data-sal-delay={String((ind % 2) * 80)}
+                data-sal-easing="ease-out"
+                className="rounded-2xl relative z-0 bg-[#0a0a0a] flex flex-col overflow-hidden hover:bg-[#0a0a0a]/20 border border-neutral-800/80 hover:border-white/20 transition-all font-mono text-sm sm:text-base w-[49%] max-lg:w-full"
               >
                 <div
                   style={{ "--glow-color": pro.color }}
                   className="bg-linear-to-r from-[#0a0a0a] via-[color-mix(in_srgb,var(--glow-color)_10%,transparent)] to-[#0a0a0a] w-full flex justify-center items-center py-6"
                 >
                   <Image
-                    className="w-95 h-42.5 transition-all hover:scale-[103%]"
+                    className="w-95 h-42.5 max-md:w-50 max-md:h-30 transition-all hover:scale-[103%]"
                     src={pro.img}
                     alt="Picture of the author"
                   />
                 </div>
-                <div className="flex justify-between px-7 mt-5 text-s font-mono ">
+                <div className="flex justify-between px-7 max-md:px-2 mt-5 text-s font-mono max-md:text-[10px]">
                   <p
                     style={{ "--glow-color": pro.color }}
                     className="text-[color-mix(in_srgb,var(--glow-color),transparent)]"
@@ -267,7 +289,9 @@ export default function Project() {
                   </p>
                   <p className="text-[#a1a1aa]">{pro.ele}</p>
                 </div>
-                <p className="text-3xl font-bold px-7 my-6">{pro.title}</p>
+                <p className="text-3xl font-bold px-7 my-6 max-md:text-lg">
+                  {pro.title}
+                </p>
                 <p className="text-sm text-[#a1a1aa] px-7 mb-5">{pro.det}</p>
                 <div className="flex flex-wrap gap-2 px-7 mb-24">
                   {pro.items.map((item, ind) => (
@@ -281,7 +305,7 @@ export default function Project() {
                 </div>
                 <button
                   onClick={() => openPop(pro.id)}
-                  className="flex gap-3 items-center absolute bottom-0 left-[50%] translate-x-[-50%] transition-all hover:bg-white/90 mb-7 mt-10 bg-white w-[90%] mx-auto  text-black py-2 rounded-lg justify-center cursor-pointer"
+                  className="flex gap-3 items-center absolute bottom-0 left-[50%] translate-x-[-50%] transition-all hover:bg-white/90 mb-7 mt-10 bg-white w-[90%] mx-auto text-black py-2 rounded-lg justify-center cursor-pointer"
                 >
                   <Cpu />
                   المعمارية والتفاصيل
@@ -299,9 +323,9 @@ export default function Project() {
                       <div
                         onClick={(e) => e.stopPropagation()}
                         style={{ "--glow-color": pro.color }}
-                        className="rounded-2xl flex-col shadow-[0_0_55px_-30px_color-mix(in_srgb,var(--glow-color),transparent)] bg-[#0a0a0a] border border-neutral-800/80 hover:border-white/20 transition-all py-6 px-14 font-mono text-sm sm:text-base max-lg:w-full"
+                        className="rounded-2xl flex-col shadow-[0_0_55px_-30px_color-mix(in_srgb,var(--glow-color),transparent)] bg-[#0a0a0a] border border-neutral-800/80 hover:border-white/20 transition-all py-6 px-14 max-md:px-6 font-mono text-sm sm:text-base max-lg:w-full"
                       >
-                        <div className="flex justify-between mb-6">
+                        <div className="flex justify-between mb-6 items-center">
                           <p
                             style={{ "--glow-color": pro.color }}
                             className="inline-block text-xs font-mono px-2.5 py-1 rounded bg-white/5 border border-white/10 mb-3 text-[color-mix(in_srgb,var(--glow-color),transparent)]"

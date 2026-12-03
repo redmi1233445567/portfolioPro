@@ -12,7 +12,7 @@ import { TypeAnimation } from "react-type-animation";
 export default function Hero() {
   return (
     <div className="my-17.5 flex flex-col items-center justify-center gap-5 max-md:px-10">
-      <div className="flex py-2 px-4 border items-center border-[#00E599]/40 rounded-3xl shadow-[0_0_55px_-14px_#00E599] text-[#00E599] gap-3">
+      <div className="flex py-2 px-4 border max-md:text-[12px] items-center border-[#00E599]/40 rounded-3xl shadow-[0_0_55px_-14px_#00E599] text-[#00E599] gap-3">
         <span className="relative flex size-3 z-0">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00E599] "></span>
           <span className="relative inline-flex size-3 rounded-full bg-[#00E599]"></span>
@@ -22,10 +22,10 @@ export default function Hero() {
         </p>
         <p>Available Now</p>
       </div>
-      <p className="text-[56px] font-bold text-center">
+      <p className="text-[56px] max-md:text-4xl font-bold text-center">
         أحمد سيد — نبني المستقبل
       </p>
-      <h1 className="text-4xl md:text-6xl font-bold text-white">
+      <h1 className="text-4xl max-md:text-xl md:text-6xl font-bold text-white">
         <TypeAnimation
           sequence={[
             "Full-Stack Web Developer",
@@ -39,7 +39,7 @@ export default function Hero() {
           className="bg-linear-to-r from-[#0070F3] via-[#00E599] to-[#7928CA] bg-size-[200%_auto] bg-clip-text text-transparent animate-gradient-x"
         />
       </h1>
-      <p className="text-center text-[32px] text-[#a1a1aa] max-w-250 font-semibold">
+      <p className="text-center text-[32px] max-md:text-2xl text-[#a1a1aa] max-w-250 font-semibold">
         أصمم وأطور تطبيقات ويب متكاملة فائقة السرعة، وأدمج تقنيات{" "}
         <span className="text-white border-b border-b-[#0070F3]">
           الذكاء الاصطناعي (AI)
