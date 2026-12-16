@@ -2,7 +2,6 @@
 
 import { MoveLeft, MoveUpLeft, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import BackgroundAudio from "./BackgroundAudio";
 
 const NAV_ITEMS = [
   { label: "نبذة عني", id: "about" },
